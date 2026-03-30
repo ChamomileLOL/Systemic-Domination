@@ -51,3 +51,11 @@ const PORT = process.env.PORT || 5000;
 const pathogenRoutes = require('./routes');
 app.use('/api/systemic-domination', pathogenRoutes);
 app.listen(PORT, () => console.log(`[SYSTEM]: Command center listening on port ${PORT}`));
+
+// For local testing it still listens, but Vercel will just use the exported app
+if (process.env.NODE_ENV !== 'production') {
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => console.log(`[SYSTEM]: Command center listening on port ${PORT}`));
+}
+
+module.exports = app;
