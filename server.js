@@ -1,0 +1,53 @@
+const express = require('express');
+const connectDB = require('./db');
+// This line was either missing or using the wrong variable name:
+const BiologicalBlueprint = require('./pathogenModel'); 
+require('dotenv').config();
+
+const app = express();
+app.use(express.json());
+
+// Establish the link to your Atlas Cluster
+connectDB();
+
+// Step 6: Initializing Phase 1 - The Trojan Dormancy
+
+const initializeTrojanPhase = async () => {
+    try {
+        // Updated to look for identity_tag instead of strain_id
+        const existingPathogen = await BiologicalBlueprint.findOne({ identity_tag: 'SYS-DOM-001' });
+        
+        if (!existingPathogen) {
+            const initialStrain = new BiologicalBlueprint({
+                identity_tag: 'SYS-DOM-001',
+                deployment_state: 'Standby',
+                propagation_metrics: {
+                    saturation_probability: 1.0, 
+                    trigger_host_immunity: false 
+                },
+                neural_overrides: {
+                    suppress_dopamine_output: 0.0,
+                    regulate_serotonin_output: 0.0,
+                    amplify_oxytocin_output: 0.0
+                }
+            });
+
+            await initialStrain.save();
+            console.log("[SYSTEM]: Project 'Systemic Domination' initialized with refactored blueprint.");
+            console.log("[SYSTEM]: Phase 1 (The Trojan Dormancy) parameters compiled.");
+        } else {
+            console.log("[SYSTEM]: Existing blueprint detected. Dynamic loop in progress.");
+        }
+    } catch (error) {
+        console.error(`[SYSTEM ERROR]: Failed to initialize blueprint: ${error.message}`);
+    }
+};
+
+
+// Execute initialization
+initializeTrojanPhase();
+
+const PORT = process.env.PORT || 5000;
+const pathogenRoutes = require('./routes');
+app.use('/api/systemic-domination', pathogenRoutes);
+app.listen(PORT, () => console.log(`[SYSTEM]: Command center listening on port ${PORT}`));
