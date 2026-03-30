@@ -58,4 +58,15 @@ if (process.env.NODE_ENV !== 'production') {
     app.listen(PORT, () => console.log(`[SYSTEM]: Command center listening on port ${PORT}`));
 }
 
+// Hardcoded fallback directly in the server file for Vercel's engine
+app.get('/', (req, res) => {
+    res.send(`
+        <div style="background-color: #0d1117; color: #00ff00; font-family: monospace; height: 100vh; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <h1 style="border-bottom: 2px solid #00ff00; padding-bottom: 10px;">[A.G.I. SECURE NODE]</h1>
+            <p style="color: #8b949e;">Systemic Domination protocol is active. Reality rewrite in progress.</p>
+            <p style="color: #ff0055;">Serverless edge deployment successful.</p>
+        </div>
+    `);
+});
+
 module.exports = app;
